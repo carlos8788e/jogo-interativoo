@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Labirinto Interativo - Tema e Partículas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="theme-toggle">
+    <button id="toggleTheme" aria-label="Alternar tema claro/escuro">🌗 Tema</button>
+    <select id="themeSelect" aria-label="Selecionar tema visual">
+      <option value="futurista">Futurista</option>
+      <option value="retro">Retrô</option>
+      <option value="cyberpunk">Cyberpunk</option>
+    </select>
+  </div>
+<div>🧩 <span id="phaseDisplay">Fase 1</span></div>
+
+  <main>
+    <!-- Tela Inicial -->
+    <section id="startScreen" class="screen active">
+      <h1>🌀 Labirinto Interativo</h1>
+      <p>Use as setas, clique nas células ou deslize para mover.</p>
+      <button id="startBtn" class="btn-primary">Começar</button>
+    </section>
+
+    <!-- Tela de Jogo -->
+    <section id="gameScreen" class="screen">
+      <div id="gameArea" style="display:flex; gap:20px; align-items:flex-start;">
+        <div id="gameContainer" style="flex:1;">
+          <div class="hud" style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <div>⏱️ Tempo: <span id="timer">60</span>s</div>
+            <div>🏆 Pontos: <span id="score">0</span></div>
+          </div>
+          <div id="mazeContainer" aria-label="Labirinto"></div>
+          <canvas id="particleCanvas" aria-hidden="true"></canvas>
+        </div>
+
+        <aside id="rankingContainer" style="width:200px;">
+          <h3>Ranking</h3>
+          <ol id="rankingList"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Tela Final -->
+    <section id="endScreen" class="screen">
+      <h2>🏁 Parabéns, você venceu!</h2>
+      <p>Seu tempo: <span id="finalTime"></span>s</p>
+      <button id="restartBtn" class="btn-primary">Jogar Novamente</button>
+    </section>
+  </main>
+
+  <audio id="moveSound" src="assets/move.mp3" preload="auto"></audio>
+  <audio id="winSound" src="assets/win.mp3" preload="auto"></audio>
+  <audio id="failSound" src="assets/fail.mp3" preload="auto"></audio>
+  <audio id="bgMusic" src="assets/bg-music.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
